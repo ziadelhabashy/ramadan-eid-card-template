@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ziadelhabashy.github.io/ramadan-eid-card-template/sitemap.xml

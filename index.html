@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ramadan &amp; Eid Greeting Card with Lanterns – Free HTML Template</title>
+<meta name="description" content="A glowing Ramadan Kareem or Eid Mubarak greeting card: light the hanging lanterns under a crescent moon to reveal your personal message. Free one-file HTML template.">
+<meta name="keywords" content="ramadan greeting card, eid mubarak card, ramadan kareem, eid greeting website, lantern animation, fanous, digital eid card, html template">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/ramadan-eid-card-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ramadan &amp; Eid Greeting Card with Lanterns – Free HTML Template">
+<meta property="og:description" content="Light the hanging lanterns under a crescent moon to reveal a Ramadan or Eid message.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/ramadan-eid-card-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/ramadan-eid-card-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky-top: #0B1430;
+    --sky-bottom: #2A1B4A;
+    --gold: #E8B65A;
+    --gold-soft: #F6D99A;
+    --glow: #FFC861;
+    --ink: #F7EEDC;
+    --ink-soft: #C9BFD8;
+    --teal: #1E6F6A;
+    --ruby: #A3304A;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html, body { height: 100%; }
+  body {
+    background: linear-gradient(180deg, var(--sky-top) 0%, #1A1840 55%, var(--sky-bottom) 100%) fixed;
+    background-color: var(--sky-top);
+    color: var(--ink);
+    font-family: "Cormorant Garamond", Garamond, serif;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+  }
+  .ar { font-family: "Aref Ruqaa", "Amiri", serif; }
+
+  #stars { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  .scene {
+    position: relative;
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0 1rem 2.5rem;
+  }
+
+  .moon {
+    position: absolute; top: calc(1.2rem + env(safe-area-inset-top, 0)); right: 5vw;
+    width: clamp(56px, 15vw, 110px); aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: inset clamp(-24px, -5vw, -14px) clamp(8px, 2vw, 14px) 0 0 var(--gold-soft);
+    transform: rotate(-20deg);
+    filter: drop-shadow(0 0 18px rgba(246, 217, 154, .55));
+  }
+
+  /* ---------- Lanterns ---------- */
+  .lanterns {
+    display: flex; justify-content: center; align-items: flex-start;
+    gap: clamp(.6rem, 5vw, 2.4rem);
+    width: 100%; max-width: 560px;
+    margin-bottom: 1.2rem;
+    position: relative; z-index: 2;
+  }
+  .lantern {
+    background: none; border: 0; cursor: pointer; color: inherit;
+    display: flex; flex-direction: column; align-items: center;
+    transform-origin: 50% 0;
+    animation: swing 4s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+    padding: 0 6px;
+  }
+  .lantern:nth-child(2) { animation-delay: -1.3s; }
+  .lantern:nth-child(3) { animation-delay: -2.6s; }
+  .lantern .rope { width: 2px; background: linear-gradient(var(--gold), #8a6a2f); }
+  .lantern:nth-child(1) .rope { height: 70px; }
+  .lantern:nth-child(2) .rope { height: 100px; }
+  .lantern:nth-child(3) .rope { height: 140px; }
+  .lantern svg { width: clamp(70px, 20vw, 100px); height: auto; overflow: visible; }
+  .lantern:nth-child(2) svg { width: clamp(84px, 24vw, 120px); }
+  .lantern .flame { opacity: 0; transition: opacity .8s; }
+  .lantern .halo { opacity: 0; transition: opacity 1s; }
+  .lantern .pane { fill: #2b2550; transition: fill 1s; }
+  .lantern.lit .flame, .lantern.lit .halo { opacity: 1; }
+  .lantern.lit .pane { fill: url(#paneGlow); }
+  .lantern.lit .flame { animation: flicker 1.6s ease-in-out infinite; }
+  .lantern:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 12px; }
+
+  .hint {
+    color: var(--ink-soft); font-style: italic; font-size: 1.05rem; text-align: center;
+    min-height: 1.6em; transition: opacity .6s;
+  }
+  .to {
+    font-size: clamp(1.4rem, 5vw, 1.8rem); color: var(--gold-soft); text-align: center; margin-bottom: .3rem;
+  }
+
+  /* ---------- Card ---------- */
+  .card {
+    position: relative; z-index: 2;
+    width: min(92vw, 480px);
+    margin-top: 1.4rem;
+    padding: 2.6rem 1.6rem 2.2rem;
+    text-align: center;
+    background: rgba(20, 18, 50, .72);
+    border: 1px solid rgba(232, 182, 90, .5);
+    border-radius: 200px 200px 18px 18px;
+    box-shadow: 0 0 0 6px rgba(232, 182, 90, .08), 0 30px 60px -20px rgba(0, 0, 0, .7);
+    backdrop-filter: blur(6px);
+    opacity: 0; transform: translateY(30px) scale(.97);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+    pointer-events: none;
+  }
+  .card.show { opacity: 1; transform: none; pointer-events: auto; }
+  .card::before {
+    content: ""; position: absolute; inset: 9px;
+    border: 1px dashed rgba(232, 182, 90, .35);
+    border-radius: 192px 192px 12px 12px; pointer-events: none;
+  }
+  .greet-ar { font-size: clamp(2.8rem, 13vw, 4rem); line-height: 1.3; color: var(--gold); text-shadow: 0 0 24px rgba(255, 200, 97, .45); }
+  .greet-en { font-size: clamp(1.9rem, 7vw, 2.4rem); font-weight: 600; letter-spacing: .02em; margin: .2rem 0 1rem; line-height: 1.15; }
+  .divider { display: flex; align-items: center; gap: .7rem; justify-content: center; color: var(--gold); margin: 0 auto 1.1rem; max-width: 240px; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .6; }
+  .msg p { margin-bottom: .8rem; }
+  .msg p:last-child { margin-bottom: 0; }
+  .dua { margin-top: 1.2rem; color: var(--gold-soft); font-style: italic; }
+  .sign { margin-top: 1.4rem; font-size: 1.15rem; }
+  .sign b { display: block; font-size: 1.6rem; color: var(--gold); font-weight: 600; }
+
+  .again {
+    margin-top: 1.4rem;
+    min-height: 44px; padding: .5rem 1.3rem; border-radius: 999px;
+    border: 1px solid rgba(232, 182, 90, .6); background: transparent; color: var(--gold-soft);
+    font: 600 1rem "Cormorant Garamond", serif; cursor: pointer;
+  }
+  .again:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  /* ---------- Skyline ---------- */
+  .skyline { position: fixed; left: 0; right: 0; bottom: 0; height: 26vh; pointer-events: none; z-index: 1; opacity: .9; }
+  .skyline svg { width: 100%; height: 100%; display: block; }
+
+  .spark { position: fixed; width: 6px; height: 6px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 8px var(--glow); pointer-events: none; z-index: 3; animation: drift linear forwards; }
+
+  @keyframes swing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @keyframes flicker { 0%, 100% { transform: scale(1); opacity: 1; } 40% { transform: scale(.92, 1.05); opacity: .9; } 70% { transform: scale(1.04, .96); } }
+  @keyframes drift { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx), -60vh); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="moon" aria-hidden="true"></div>
+
+<main class="scene">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="paneGlow" cx="50%" cy="60%" r="60%">
+        <stop offset="0%" stop-color="#FFF1C2"/><stop offset="45%" stop-color="#FFC861"/><stop offset="100%" stop-color="#C9661F"/>
+      </radialGradient>
+      <radialGradient id="haloG"><stop offset="0%" stop-color="rgba(255,200,97,.55)"/><stop offset="100%" stop-color="rgba(255,200,97,0)"/></radialGradient>
+      <linearGradient id="metal" x1="0" x2="1"><stop offset="0%" stop-color="#9C7330"/><stop offset="50%" stop-color="#F2CD7A"/><stop offset="100%" stop-color="#9C7330"/></linearGradient>
+      <g id="lanternShape">
+        <circle class="halo" cx="50" cy="90" r="70" fill="url(#haloG)"/>
+        <circle cx="50" cy="6" r="6" fill="none" stroke="url(#metal)" stroke-width="3"/>
+        <path d="M30 22 Q50 4 70 22 Z" fill="url(#metal)"/>
+        <rect x="26" y="22" width="48" height="8" rx="2" fill="url(#metal)"/>
+        <path class="pane" d="M28 30 L72 30 L82 70 L72 128 L28 128 L18 70 Z"/>
+        <g fill="none" stroke="url(#metal)" stroke-width="3" stroke-linejoin="round">
+          <path d="M28 30 L72 30 L82 70 L72 128 L28 128 L18 70 Z"/>
+          <path d="M50 30 L50 128 M18 70 L82 70 M28 30 L36 70 L28 128 M72 30 L64 70 L72 128"/>
+        </g>
+        <g fill="url(#metal)" opacity=".9">
+          <path d="M43 50 a7 7 0 1 0 10 -6 a5.5 5.5 0 1 1 -10 6Z"/>
+          <path d="M57 96 l2 5 5 .5 -4 3 1.5 5 -4.5 -3 -4.5 3 1.5 -5 -4 -3 5 -.5Z"/>
+        </g>
+        <g class="flame" style="transform-origin:50px 104px">
+          <ellipse cx="50" cy="96" rx="7" ry="13" fill="#FFF6D6"/>
+          <ellipse cx="50" cy="99" rx="4" ry="7" fill="#FFB238"/>
+        </g>
+        <rect x="24" y="128" width="52" height="8" rx="2" fill="url(#metal)"/>
+        <path d="M34 136 L66 136 L58 148 L42 148 Z" fill="url(#metal)"/>
+        <path d="M50 148 L50 162" stroke="url(#metal)" stroke-width="3"/>
+        <circle cx="50" cy="166" r="4" fill="url(#metal)"/>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="lanterns" id="lanterns">
+    <button class="lantern" type="button" aria-label="Light lantern 1"><span class="rope"></span><svg viewBox="0 0 100 172"><use href="#lanternShape"/></svg></button>
+    <button class="lantern" type="button" aria-label="Light lantern 2"><span class="rope"></span><svg viewBox="0 0 100 172"><use href="#lanternShape"/></svg></button>
+    <button class="lantern" type="button" aria-label="Light lantern 3"><span class="rope"></span><svg viewBox="0 0 100 172"><use href="#lanternShape"/></svg></button>
+  </div>
+
+  <p class="to" id="to"></p>
+  <p class="hint" id="hint" aria-live="polite"></p>
+
+  <article class="card" id="card" aria-hidden="true">
+    <p class="greet-ar ar" id="greetAr" lang="ar" dir="rtl"></p>
+    <h1 class="greet-en" id="greetEn"></h1>
+    <div class="divider" aria-hidden="true">✦</div>
+    <div class="msg" id="msg"></div>
+    <p class="dua" id="dua"></p>
+    <p class="sign" id="sign"></p>
+    <button class="again" type="button" id="again">Light them again</button>
+  </article>
+</main>
+
+<div class="skyline" aria-hidden="true">
+  <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
+    <g fill="#0A0F24">
+      <path d="M0 260 V200 H80 V170 H120 V200 H170 V150 Q200 110 230 150 V200 H300 V180 H340 V260Z"/>
+      <rect x="250" y="60" width="16" height="140"/><path d="M246 60 L258 30 L270 60Z"/><circle cx="258" cy="26" r="4"/>
+      <path d="M340 260 V190 H420 V160 Q500 70 580 160 V190 H660 V260Z"/>
+      <circle cx="500" cy="98" r="5"/><rect x="498" y="80" width="4" height="14"/>
+      <rect x="690" y="40" width="18" height="170"/><path d="M686 40 L699 4 L712 40Z"/><rect x="684" y="110" width="30" height="6"/>
+      <path d="M640 260 V200 H760 V170 H800 V140 Q840 100 880 140 V170 H920 V200 H1000 V180 H1060 V200 H1200 V260Z"/>
+      <rect x="950" y="90" width="14" height="110"/><path d="M946 90 L957 62 L968 90Z"/>
+    </g>
+    <g fill="#FFC861" opacity=".55">
+      <rect x="95" y="210" width="6" height="10"/><rect x="190" y="170" width="6" height="12"/><rect x="430" y="200" width="6" height="10"/>
+      <rect x="560" y="210" width="6" height="10"/><rect x="780" y="210" width="6" height="10"/><rect x="1020" y="210" width="6" height="10"/>
+    </g>
+  </svg>
+</div>
+
+<script>
+  // ============ EDIT THIS: everything personal is here ============
+  const CONFIG = {
+    OCCASION: 'ramadan',          // 'ramadan', 'eid-al-fitr' or 'eid-al-adha'
+    RECIPIENT: 'Their Name',      // shown under the lanterns ('' to hide)
+    SENDER: 'Your Name',
+
+    // Leave these empty ('') to use the ready-made text for the occasion above
+    GREETING_AR: '',              // big golden Arabic line
+    GREETING_EN: '',              // line under it
+    DUA: '',                      // small wish at the end
+
+    MESSAGE: [
+      '[Your personal message to them]',
+      '[A second line, or delete this one]'
+    ],
+    HINT: 'Light the lanterns',   // small line before the card opens
+    NTFY_TOPIC: ''                // optional: get a phone notification when they open the card (ntfy.sh)
+  };
+
+  // ---------- Fills the page from CONFIG (no need to edit below) ----------
+  {
+    const PRESETS = {
+      'ramadan':     { ar: 'رمضان كريم', en: 'Ramadan Kareem', dua: 'May this month bring you peace, light and every blessing.' },
+      'eid-al-fitr': { ar: 'عيد مبارك',  en: 'Eid Mubarak',    dua: 'May Allah accept from us and from you. Kul aam wa enta bekhair.' },
+      'eid-al-adha': { ar: 'عيد أضحى مبارك', en: 'Eid al-Adha Mubarak', dua: 'May your sacrifices be accepted and your home be full of joy.' }
+    };
+    const C = CONFIG;
+    const P = PRESETS[C.OCCASION] || PRESETS.ramadan;
+    const $ = id => document.getElementById(id);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const isPlaceholder = s => /^\s*(their|her|his|your)\s+name\s*$/i.test(s || '');
+    document.title = (C.GREETING_EN || P.en) + (C.RECIPIENT && !isPlaceholder(C.RECIPIENT) ? ', ' + C.RECIPIENT : '');
+    $('to').textContent = C.RECIPIENT ? 'For ' + C.RECIPIENT : '';
+    $('to').hidden = !C.RECIPIENT;
+    $('hint').textContent = C.HINT;
+    $('greetAr').textContent = C.GREETING_AR || P.ar;
+    $('greetEn').textContent = C.GREETING_EN || P.en;
+    $('dua').textContent = C.DUA || P.dua;
+    C.MESSAGE.forEach(t => { const p = document.createElement('p'); p.textContent = t; $('msg').appendChild(p); });
+    $('sign').innerHTML = 'With love,<b></b>';
+    $('sign').querySelector('b').textContent = C.SENDER;
+
+    // stars
+    const cv = $('stars'), ctx = cv.getContext('2d');
+    let stars = [];
+    const size = () => {
+      const r = devicePixelRatio || 1;
+      cv.width = innerWidth * r; cv.height = innerHeight * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+      stars = Array.from({ length: Math.round(innerWidth * innerHeight / 3500) }, () => ({
+        x: Math.random() * innerWidth, y: Math.random() * innerHeight * .8,
+        r: Math.random() * 1.3 + .2, p: Math.random() * Math.PI * 2, s: .5 + Math.random() * 1.5 }));
+    };
+    const draw = t => {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const s of stars) {
+        ctx.globalAlpha = reduced ? .7 : .35 + .65 * Math.abs(Math.sin(s.p + t / 1000 * s.s));
+        ctx.fillStyle = '#FFF6E0';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
+      }
+      if (!reduced) requestAnimationFrame(draw);
+    };
+    size(); addEventListener('resize', size); requestAnimationFrame(draw);
+
+    // lanterns
+    const shape = document.getElementById('lanternShape').innerHTML;
+    document.querySelectorAll('.lantern svg').forEach(s => { s.innerHTML = shape; });
+    const lanterns = [...document.querySelectorAll('.lantern')];
+    let opened = false;
+    const sparks = (el, n) => {
+      if (reduced) return;
+      const b = el.getBoundingClientRect();
+      for (let i = 0; i < n; i++) {
+        const s = document.createElement('div');
+        s.className = 'spark';
+        s.style.left = (b.left + b.width / 2 + (Math.random() * 40 - 20)) + 'px';
+        s.style.top = (b.top + b.height * .6) + 'px';
+        s.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+        s.style.animationDuration = (2 + Math.random() * 2) + 's';
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 4200);
+      }
+    };
+    const open = () => {
+      opened = true;
+      $('hint').style.opacity = 0;
+      $('card').classList.add('show');
+      $('card').setAttribute('aria-hidden', 'false');
+      setTimeout(() => $('card').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }), 600);
+      if (C.NTFY_TOPIC) fetch('https://ntfy.sh/' + encodeURIComponent(C.NTFY_TOPIC), { method: 'POST', body: '🌙 ' + (C.RECIPIENT || 'Someone') + ' opened your card', keepalive: true }).catch(() => {});
+    };
+    lanterns.forEach(l => l.addEventListener('click', () => {
+      if (l.classList.contains('lit')) return;
+      l.classList.add('lit');
+      l.setAttribute('aria-label', 'Lantern lit');
+      sparks(l, 14);
+      const left = lanterns.filter(x => !x.classList.contains('lit')).length;
+      if (left) $('hint').textContent = left === 1 ? 'One more' : left + ' more';
+      else if (!opened) setTimeout(open, 700);
+    }));
+    $('again').addEventListener('click', () => {
+      lanterns.forEach(l => { l.classList.remove('lit'); l.setAttribute('aria-label', 'Light lantern'); });
+      $('card').classList.remove('show'); $('card').setAttribute('aria-hidden', 'true');
+      $('hint').textContent = C.HINT; $('hint').style.opacity = 1;
+      opened = false;
+      scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
+</script>
+</body>
+</html>
